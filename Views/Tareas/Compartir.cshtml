@@ -1,0 +1,84 @@
+@using TP06.Models
+@{
+    ViewData["Title"] = "Compartir Tarea";
+    var usuarios = ViewBag.Usuarios as List<Users> ?? new List<Users>();
+    var usuariosCompartidos = ViewBag.UsuariosCompartidos as List<Users> ?? new List<Users>();
+    int tareaId = (int)(ViewBag.TareaId ?? 0);
+}
+<section class="wrap" style="padding:16px;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+    <h1>👥 Compartir Tarea</h1>
+    <a class="btn" href="@Url.Action("Home","Home")" style="background:#f3f4f6; border:1px solid #d1d5db;">
+      🏠 Volver al Inicio
+    </a>
+  </div>
+  
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px; align-items:start;">
+    <div style="background:white; padding:24px; border-radius:12px; box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);">
+    <form asp-action="Compartir" asp-controller="Tareas" method="post" style="display:grid; gap:20px;">
+      <input type="hidden" name="tareaId" value="@tareaId" />
+      
+      <div>
+        <h3 style="margin:0 0 16px 0; color:#374151; font-size:18px;">Seleccioná usuarios para compartir:</h3>
+        <div style="display:grid; gap:12px; max-height:300px; overflow-y:auto; padding:16px; background:#f9fafb; border-radius:8px;">
+          @if (usuarios.Any())
+          {
+            @foreach (var u in usuarios)
+            {
+              <label style="display:flex; gap:12px; align-items:center; padding:12px; background:white; border-radius:8px; border:1px solid #e5e7eb; cursor:pointer; transition:all 0.2s;">
+                <input type="checkbox" name="userIds" value="@u.UsersId" style="width:18px; height:18px; accent-color:#8b5cf6;" />
+                <span style="font-weight:500; color:#374151;">@u.Username</span>
+              </label>
+            }
+          }
+          else
+          {
+            <p style="text-align:center; color:#6b7280; margin:0; padding:20px;">No hay otros usuarios disponibles para compartir.</p>
+          }
+        </div>
+      </div>
+      
+      <div style="display:flex; gap:12px; margin-top:8px;">
+        <button class="btn btn-primary" type="submit" style="background:#8b5cf6; color:white; border:none; padding:12px 24px; border-radius:8px; font-size:16px; font-weight:500;">
+          💾 Guardar Compartidos
+        </button>
+        <a class="btn" href="@Url.Action("MisTareas","Tareas")" style="background:#f3f4f6; border:1px solid #d1d5db; padding:12px 24px; border-radius:8px; font-size:16px;">
+          ❌ Cancelar
+        </a>
+      </div>
+    </form>
+    </div>
+    
+    <!-- Columna derecha: Usuarios ya compartidos -->
+    <div style="background:white; padding:24px; border-radius:12px; box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);">
+      <h3 style="margin:0 0 16px 0; color:#374151; font-size:18px;">👥 Usuarios con acceso:</h3>
+      
+      @if (usuariosCompartidos.Any())
+      {
+        <div style="display:grid; gap:12px; max-height:300px; overflow-y:auto;">
+          @foreach (var u in usuariosCompartidos)
+          {
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:12px; background:#f9fafb; border-radius:8px; border:1px solid #e5e7eb;">
+              <span style="font-weight:500; color:#374151;">@u.Username</span>
+              <form asp-action="RevocarAcceso" asp-controller="Tareas" method="post" style="display:inline;">
+                <input type="hidden" name="tareaId" value="@tareaId" />
+                <input type="hidden" name="userId" value="@u.UsersId" />
+                <button type="submit" class="btn" style="background:#ef4444; color:white; border:none; padding:6px 12px; border-radius:6px; font-size:13px; cursor:pointer;" 
+                        onclick="return confirm('¿Estás seguro de que querés revocar el acceso de @u.Username?')">
+                  🚫 Revocar
+                </button>
+              </form>
+            </div>
+          }
+        </div>
+      }
+      else
+      {
+        <div style="text-align:center; padding:20px; background:#f9fafb; border-radius:8px; border:2px dashed #d1d5db;">
+          <p style="color:#6b7280; margin:0;">No hay usuarios con acceso a esta tarea.</p>
+          <p style="color:#9ca3af; margin:8px 0 0 0; font-size:14px;">Compartí la tarea para ver usuarios aquí.</p>
+        </div>
+      }
+    </div>
+  </div>
+</section> 

@@ -1,9 +1,9 @@
 ﻿@{
     ViewData["Title"] = "Index";
 }
+<body>
 <head>
   <meta charset="UTF-8">
-  <title>Inicio de Sesión</title>
 <style>
     * {
       margin: 0;
@@ -69,14 +69,18 @@
     }
   </style>
 </head>
-<body>
+<main>
   <div class="login-container">
     <h2>Iniciar Sesión</h2>
-    <form action='@Url.Action("IniciarSesion")' method="post">
-      <input type="text" placeholder="Usuario" required>
-      <input type="password" placeholder="Contraseña" required>
+    <form action='@Url.Action("Login","Auth")' method="post">
+      <input name="Username" type="text" placeholder="Usuario" required>
+      <input name="Password" type="password" placeholder="Contraseña" required>
+      <p>@TempData["Resultado"]</p>
       <button type="submit">Ingresar</button>
     </form>
-    <p>¿No tenés cuenta? <a href="#">Registrate</a></p>
+    <p>¿No tenés cuenta? <a href='@Url.Action("Register","Auth")'>Registrate</a></p>
   </div>
+</main>
 </body>
+
+

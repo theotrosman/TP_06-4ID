@@ -1,0 +1,83 @@
+@{
+    ViewData["Title"] = "Index";
+}
+<head>
+  <meta charset="UTF-8">
+  <title>Inicio de Sesión</title>
+<style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #4e54c8, #8f94fb);
+    }
+
+    .login-container {
+      background-color: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      width: 300px;
+      text-align: center;
+    }
+
+    .login-container h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .login-container input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .login-container button {
+      width: 100%;
+      padding: 10px;
+      background-color: #4e54c8;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .login-container button:hover {
+      background-color: #3d42a5;
+    }
+
+    .login-container p {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .login-container a {
+      color: #4e54c8;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Registrar Usuario</h2>
+    <form action='@Url.Action("Register","Auth")' method="post">
+      <input name="Username" type="text" placeholder="Usuario" required>
+      <input name="Password" type="password" placeholder="Contraseña" required>
+      <p>@TempData["Resultado"]</p>
+      <button type="submit">Registrarme</button>
+    </form>
+    <p>¿Ya tenés cuenta? <a href='@Url.Action("Login","Auth")'>Iniciá sesión</a></p>
+  </div>
+</body>

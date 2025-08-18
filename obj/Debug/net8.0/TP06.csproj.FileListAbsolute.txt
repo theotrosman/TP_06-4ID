@@ -79,3 +79,4 @@ Z:\TP06\obj\Debug\net8.0\refint\TP06.dll
 Z:\TP06\obj\Debug\net8.0\TP06.pdb
 Z:\TP06\obj\Debug\net8.0\TP06.genruntimeconfig.cache
 Z:\TP06\obj\Debug\net8.0\ref\TP06.dll
+Z:\TP06\obj\Debug\net8.0\TP06.sourcelink.json

@@ -9,6 +9,10 @@
       "PackagePath": "staticwebassets\\favicon.ico"
     },
     {
+      "Id": "Z:\\TP06\\wwwroot\\img\\icon.webp",
+      "PackagePath": "staticwebassets\\img\\icon.webp"
+    },
+    {
       "Id": "Z:\\TP06\\wwwroot\\js\\site.js",
       "PackagePath": "staticwebassets\\js\\site.js"
     },

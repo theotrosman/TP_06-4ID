@@ -1,0 +1,15 @@
+@using TP06.Models         
+@model Users
+<section class="wrap">
+  <h1>Mi cuenta</h1>
+  <div class="profile-card" style="display:flex;gap:16px;align-items:center;margin-top:14px;">
+    <img src="~/img/icon.webp" alt="@Model.Username" style="width:64px;height:64px;border-radius:999px;border:1px solid var(--line)">
+    <div>
+      <p><strong>Usuario:</strong> @Model.Username</p>
+      <p><strong>Id:</strong> @Model.UsersId</p>
+      <form asp-controller="Auth" asp-action="Logout" method="post" style="margin-top:10px;">
+        <button class="btn">Cerrar sesión</button>
+      </form>
+    </div>
+  </div>
+</section>

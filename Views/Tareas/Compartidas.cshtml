@@ -1,0 +1,44 @@
+@using TP06.Models
+@model List<Tareas>
+@{
+    ViewData["Title"] = "Tareas Compartidas";
+}
+<section class="wrap" style="padding:16px;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+    <h1>👥 Tareas Compartidas Conmigo</h1>
+    <a class="btn" href="@Url.Action("Home","Home")" style="background:#f3f4f6; border:1px solid #d1d5db;">
+      🏠 Volver al Inicio
+    </a>
+  </div>
+  
+  @if (Model == null || !Model.Any())
+  {
+    <div style="text-align:center; padding:40px; background:#f9fafb; border-radius:8px; border:2px dashed #d1d5db;">
+      <p style="font-size:18px; color:#6b7280; margin:0;">🤝 No tenés tareas compartidas.</p>
+      <p style="color:#9ca3af; margin:8px 0 0 0;">¡Otros usuarios pueden compartir tareas contigo!</p>
+    </div>
+  }
+  else
+  {
+    <div style="background:white; border-radius:12px; box-shadow:0 4px 6px -1px rgba(0,0,0,0.1); overflow:hidden;">
+      <div style="padding:20px;">
+        <h2 style="margin:0 0 16px 0; color:#374151; font-size:18px;">Tareas compartidas por otros usuarios:</h2>
+        <div style="display:grid; gap:12px;">
+          @foreach (var t in Model)
+          {
+            <div style="padding:16px; background:#f8fafc; border-radius:8px; border-left:4px solid #8b5cf6;">
+              <h3 style="margin:0 0 8px 0; color:#1f2937; font-size:16px;">@t.Nombre</h3>
+              <p style="margin:0; color:#6b7280; font-size:14px;">@t.Descripcion</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+  
+  <div style="margin-top:20px;">
+    <a class="btn" href="@Url.Action("MisTareas","Tareas")" style="background:#f3f4f6; border:1px solid #d1d5db; padding:10px 20px; border-radius:8px;">
+      📋 Ver Mis Tareas
+    </a>
+  </div>
+</section> 

@@ -1,1 +1,218 @@
-<p>Sesion Iniciada<p>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notas & Tareas</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<style>
+:root{
+  --bg:#fbfbfe;
+  --text:#1f2937;
+  --muted:#64748b;
+  --primary:#c4b5fd;
+  --primary-contrast:#1f1147;
+  --surface:#ffffff;
+  --border:#f1f5f9;
+  --radius:16px;
+  --shadow:0 10px 24px rgba(2,6,23,.07);
+  --wrap:1100px;
+
+  --pastel-rose:#ffe4e6;
+  --pastel-peach:#ffedd5;
+  --pastel-mint:#dcfce7;
+  --pastel-lilac:#f3e8ff;
+  --pastel-butter:#fef3c7;
+  --tape:#fae8a8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  line-height:1.5;
+  color:var(--text);
+  background:var(--bg);
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding:14px 18px}
+
+.topbar{background:var(--surface);border-bottom:1px solid var(--border)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.2px;color:#7c3aed;font-size:20px}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.nav a{padding:8px 10px;border-radius:10px;color:var(--muted)}
+.nav a:hover{background:rgba(124,58,237,.08);color:#7c3aed}
+.auth{display:flex;align-items:center;gap:10px}
+.avatar{
+  display:inline-flex; width:36px; height:36px;
+  border-radius:999px; overflow:hidden;
+  border:1px solid var(--line); background:var(--surface);
+  box-shadow:var(--shadow-1);
+  transition:transform .08s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.avatar img{width:100%; height:100%; object-fit:cover}
+.avatar:hover{transform:translateY(-1px); box-shadow:var(--shadow-2); border-color:#dbe2ea}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:10px 14px;border-radius:12px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);
+  transition:transform .06s ease, background .2s ease, border-color .2s ease;
+}
+.btn:hover{transform:translateY(-1px);border-color:#e2e8f0}
+.btn-primary{
+  background:linear-gradient(180deg,#ede9fe,#d8b4fe);
+  color:var(--primary-contrast);
+  border-color:transparent;
+}
+.btn-primary:hover{filter:brightness(.98);transform:translateY(-1px)}
+
+.hero{
+  background:linear-gradient(180deg,var(--pastel-lilac),transparent);
+  padding:56px 0 28px 0;
+}
+.hero .wrap{display:grid;gap:14px;justify-items:center;text-align:center}
+.hero h1{font-size:clamp(28px,4vw,40px)}
+.hero p{color:var(--muted);max-width:720px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+
+.features{padding:22px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px;box-shadow:var(--shadow);display:grid;gap:8px;min-height:140px
+}
+.card h2{font-size:18px}
+.card p{color:var(--muted);font-size:14px}
+.link{color:#7c3aed;font-weight:600;font-size:14px}
+
+/* Pared de tareas (tipo corcho) */
+.wall{padding:28px 0;background:linear-gradient(180deg,#fff7ed,transparent);border-top:1px solid var(--border)}
+.wall-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.note{
+  position:relative;background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  box-shadow:var(--shadow);padding:16px 14px 12px;display:grid;gap:8px;min-height:160px;
+  transform:rotate(var(--r,0deg))
+}
+.note::before{
+  content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%) rotate(-2deg);
+  width:58%;height:16px;background:var(--tape);border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.06);opacity:.95
+}
+.note:nth-child(5n+1){background:var(--pastel-rose)}
+.note:nth-child(5n+2){background:var(--pastel-peach)}
+.note:nth-child(5n+3){background:var(--pastel-mint)}
+.note:nth-child(5n+4){background:var(--pastel-lilac)}
+.note:nth-child(5n+5){background:var(--pastel-butter)}
+.note:nth-child(odd){--r:-0.8deg}
+.note:nth-child(even){--r:.6deg}
+.note h3{font-size:16px}
+.note p{font-size:14px;color:#334155}
+.signature{
+  margin-top:auto;text-align:right;font-family:"Comic Neue","Segoe Script","Brush Script MT",cursive;
+  font-size:18px;color:#475569
+}
+.signature::before{content:"";display:block;height:1px;background:rgba(71,85,105,.35);margin:12px 0 6px}
+
+.cta{background:rgba(124,58,237,.06);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:28px 0}
+.cta .wrap{display:grid;gap:12px;justify-items:center;text-align:center}
+.cta h2{font-size:22px}
+
+.footer{background:var(--surface);border-top:1px solid var(--border);color:var(--muted);font-size:13px;padding:16px 0}
+.footer .wrap{display:flex;justify-content:center}
+
+@@media (max-width:720px){
+  .brand{order:1}
+  .auth{order:2}
+  .nav{order:3;width:100%;justify-content:center}
+}
+
+</style>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <nav class="nav">
+        <a href='@Url.Action("Home")'>Inicio</a>
+        <a href='@Url.Action("MisTareas","Tareas")'>Mis tareas</a>
+        <a href='@Url.Action("Create","Tareas")'>Nueva tarea</a>
+        <a href='@Url.Action("Compartidas","Tareas")'>Compartidas</a>
+      </nav>
+      @{
+    var username = Context.Session.GetString("Username");
+    var isLogged = !string.IsNullOrEmpty(username);
+}
+<div class="auth">
+    <a class="avatar" asp-controller="@(isLogged ? "Perfil" : "Auth")"
+       asp-action="@(isLogged ? "Perfil" : "Login")"
+       title="@(isLogged ? username : "Iniciar sesión")">
+        <img src="~/img/icon.webp" alt="Usuario">
+    </a>
+</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Organizá tus notas y tareas</h1>
+        <p>Creá, editá, marcá como finalizadas y compartí con quien quieras.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href='@Url.Action("Create","Tareas")'>Crear tarea</a>
+          <a class="btn" href='@Url.Action("MisTareas","Tareas")'>Ver mis tareas</a>
+        </div>
+      </div>
+    </section>
+<section class="wall">
+  <div class="wrap wall-grid">
+    <article class="note">
+      <h3>Tarea 1</h3>
+      <p>Armar el modelo de datos y preparar migraciones.</p>
+      <div class="signature">— Theo</div>
+    </article>
+    <article class="note">
+      <h3>Tarea 2</h3>
+      <p>Crear vistas: Index, Create, Edit.</p>
+      <div class="signature">— Seba</div>
+    </article>
+    <article class="note">
+      <h3>Tarea 3</h3>
+      <p>Ganar el primer puesto en el TP Escape Room</p>
+      <div class="signature">— Maxi</div>
+    </article>
+  </div>
+</section>
+
+    <section class="features">
+      <div class="wrap grid">
+        <article class="card">
+          <h2>Lista de tareas</h2>
+          <p>Listado simple de todas tus tareas activas con filtros básicos.</p>
+          <a class="link" href='@Url.Action("MisTareas","Tareas")'>Ir a Mis tareas →</a>
+        </article>
+        <article class="card">
+          <h2>Editar y finalizar</h2>
+          <p>Abrí una tarea para cambiar título, descripción o marcarla como hecha.</p>
+          <a class="link" href='@Url.Action("MisTareas","Tareas")'>Editar una tarea →</a>
+        </article>
+        <article class="card">
+          <h2>Compartir con otros</h2>
+          <p>El creador puede compartir una tarea con N usuarios y revocar acceso.</p>
+          <a class="link" href="/Tareas/Compartidas">Ver compartidas →</a>
+        </article>
+        <article class="card">
+          <h2>Borrado lógico</h2>
+          <p>Eliminá sin perder el historial. Recuperable desde la papelera.</p>
+          <a class="link" href="/Tareas/Papelera">Abrir papelera →</a>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+    </div>
+  </footer>
+</body>
+</html>

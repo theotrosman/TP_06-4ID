@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "Yq/97QT+F6zJvywI9P1dwSXh/L+SP72F4Le1dgBb5MY=",
+  "Hash": "GLd3nWDQPimTabDyLPjOKMVPUYpytGze4NdUSLLXxis=",
   "Source": "TP06",
   "BasePath": "_content/TP06",
   "Mode": "Default",
@@ -53,6 +53,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\favicon.ico"
+    },
+    {
+      "Identity": "Z:\\TP06\\wwwroot\\img\\icon.webp",
+      "SourceId": "TP06",
+      "SourceType": "Discovered",
+      "ContentRoot": "Z:\\TP06\\wwwroot\\",
+      "BasePath": "_content/TP06",
+      "RelativePath": "img/icon.webp",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\img\\icon.webp"
     },
     {
       "Identity": "Z:\\TP06\\wwwroot\\js\\site.js",
