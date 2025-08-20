@@ -3,38 +3,91 @@
 @{
     ViewData["Title"] = "Mis Tareas";
 }
+<style>
+    .note {
+        transition: box-shadow 0.2s, transform 0.2s;
+        border: 2px solid #e0e7ff;
+        box-shadow: 0 8px 32px rgba(124,58,237,0.08), 0 1.5px 6px rgba(0,0,0,0.04);
+        background: linear-gradient(120deg, #f8fafc 60%, #ede9fe 100%);
+        position: relative;
+        overflow: visible;
+    }
+    .note:hover {
+        box-shadow: 0 12px 40px rgba(124,58,237,0.13), 0 2px 8px rgba(0,0,0,0.08);
+        border-color: #a5b4fc;
+        z-index: 10;
+    }
+    .pin {
+        border: 2.5px solid #fff;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .tape {
+        opacity: 0.7;
+    }
+    .actions .btn {
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+        transition: background 0.15s, color 0.15s;
+    }
+    .actions .btn:hover {
+        filter: brightness(1.08);
+        opacity: 0.95;
+    }
+    .note h3 {
+        font-size: 20px;
+        color: #4f46e5;
+        margin-bottom: 8px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+    }
+    .note p {
+        color: #374151;
+        font-size: 15px;
+        margin-bottom: 12px;
+    }
+    .note .signatures {
+        margin-bottom: 8px;
+    }
+    .note .actions {
+        margin-top: 10px;
+    }
+    .note .estado {
+        margin-bottom: 10px;
+    }
+</style>
 <section class="wrap" style="padding:16px;">
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
-    <h1>📋 Mis Tareas</h1>
-    <a class="btn" href="@Url.Action("Home","Home")" style="background:#f3f4f6; border:1px solid #d1d5db;">
+    <h1 style="font-size:2.2rem; color:#7c3aed; font-weight:800; letter-spacing:-1px;">📋 Mis Tareas</h1>
+    <a class="btn" href="@Url.Action("Home","Home")" style="background:#ede9fe; border:1px solid #a5b4fc; color:#7c3aed; font-weight:600;">
       🏠 Volver al Inicio
     </a>
   </div>
   
   <div style="margin:12px 0; display:flex; gap:10px; flex-wrap:wrap;">
-    <a class="btn btn-primary" href="@Url.Action("Create","Tareas")" style="background:#7c3aed; color:white; border:none;">
+    <a class="btn btn-primary" href="@Url.Action("Create","Tareas")" style="background:#7c3aed; color:white; border:none; font-weight:600;">
       ➕ Nueva Tarea
     </a>
-    <a class="btn" href="@Url.Action("Compartidas","Tareas")" style="background:#f3f4f6; border:1px solid #d1d5db;">
+    <a class="btn" href="@Url.Action("Compartidas","Tareas")" style="background:#ede9fe; border:1px solid #a5b4fc; color:#7c3aed; font-weight:600;">
       👥 Compartidas Conmigo
     </a>
   </div>
   
   @if (Model == null || Model.Count == 0)
   {
-    <div style="text-align:center; padding:40px; background:#f9fafb; border-radius:8px; border:2px dashed #d1d5db;">
-      <p style="font-size:18px; color:#6b7280; margin:0;">📝 No tenés tareas aún.</p>
-      <p style="color:#9ca3af; margin:8px 0 0 0;">¡Creá tu primera tarea para empezar a organizarte!</p>
+    <div style="text-align:center; padding:40px; background:#f9fafb; border-radius:12px; border:2px dashed #a5b4fc;">
+      <p style="font-size:20px; color:#7c3aed; margin:0; font-weight:600;">📝 No tenés tareas aún.</p>
+      <p style="color:#a5b4fc; margin:8px 0 0 0;">¡Creá tu primera tarea para empezar a organizarte!</p>
     </div>
   }
   else
   {
     <!-- Pared de tareas con estilo de notas adhesivas -->
-    <div class="wall" style="background:linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); padding:32px; border-radius:16px; min-height:500px; position:relative; overflow:hidden;">
+    <div class="wall" style="background:linear-gradient(135deg, #f8fafc 0%, #ede9fe 100%); padding:32px; border-radius:20px; min-height:500px; position:relative; overflow:hidden;">
       <!-- Textura de pared -->
-      <div style="position:absolute; top:0; left:0; right:0; bottom:0; background-image: radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 1px, transparent 1px), radial-gradient(circle at 75% 75%, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 20px 20px; pointer-events:none;"></div>
+      <div style="position:absolute; top:0; left:0; right:0; bottom:0; background-image: radial-gradient(circle at 25% 25%, rgba(124,58,237,0.07) 1px, transparent 1px), radial-gradient(circle at 75% 75%, rgba(124,58,237,0.07) 1px, transparent 1px); background-size: 20px 20px; pointer-events:none;"></div>
       
-      <div class="wall-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:24px; position:relative; z-index:1;">
+      <div class="wall-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:28px; position:relative; z-index:1;">
         @{
           var colorPalette = new[] {
             "#fef3c7", // Amarillo pastel
@@ -63,35 +116,35 @@
           var randomColor = colorPalette[new Random().Next(colorPalette.Length)];
           var backgroundColor = tarea.Estado == 1 ? "#dcfce7" : randomColor;
           
-          <article class="note" data-tarea-id="@tarea.TareasId" style="background:@backgroundColor; padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); position:relative; cursor:move; transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1); transform:rotate(@(new Random().Next(-2, 3))deg); will-change:transform;" draggable="true">
+          <article class="note" data-tarea-id="@tarea.TareasId" style="background:@backgroundColor; padding:24px; border-radius:16px; box-shadow:0 8px 32px rgba(124,58,237,0.08), 0 1.5px 6px rgba(0,0,0,0.04); position:relative; cursor:move; transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1); transform:rotate(@(new Random().Next(-2, 3))deg); will-change:transform;" draggable="true">
             <!-- Pin de la nota -->
             @{
               var pinColors = new[] { "#ef4444", "#3b82f6", "#10b981", "#f59e0b", "#8b5cf6", "#ec4899", "#06b6d4", "#84cc16" };
               var randomPinColor = pinColors[new Random().Next(pinColors.Length)];
             }
-            <div class="pin" style="position:absolute; top:-8px; left:50%; transform:translateX(-50%); width:16px; height:16px; background:@randomPinColor; border-radius:50%; box-shadow:0 2px 4px rgba(0,0,0,0.2); z-index:2;"></div>
+            <div class="pin" style="position:absolute; top:-10px; left:50%; transform:translateX(-50%); width:18px; height:18px; background:@randomPinColor; border-radius:50%; z-index:2;"></div>
             
             <!-- Cinta adhesiva -->
             @{
               var tapeColors = new[] { "#fbbf24", "#f59e0b", "#ef4444", "#3b82f6", "#10b981", "#8b5cf6", "#ec4899", "#06b6d4" };
               var randomTapeColor = tapeColors[new Random().Next(tapeColors.Length)];
             }
-            <div class="tape" style="position:absolute; top:-6px; left:20px; right:20px; height:12px; background:@randomTapeColor; transform:rotate(-1deg); border-radius:2px; opacity:0.8;"></div>
+            <div class="tape" style="position:absolute; top:-8px; left:22px; right:22px; height:14px; background:@randomTapeColor; transform:rotate(-1deg); border-radius:2px; opacity:0.8;"></div>
             
-            <h3 style="margin:0 0 12px 0; font-size:18px; font-weight:600; color:#1f2937; line-height:1.3;">@tarea.Nombre</h3>
-            <p style="margin:0 0 16px 0; color:#4b5563; line-height:1.5; font-size:14px;">@tarea.Descripcion</p>
+            <h3>@tarea.Nombre</h3>
+            <p>@tarea.Descripcion</p>
             
             <!-- Estado de la tarea -->
-            <div style="margin-bottom:16px;">
+            <div class="estado">
               @if (tarea.Estado == 1)
               {
-                <span style="background:#dcfce7; color:#166534; padding:4px 12px; border-radius:20px; font-size:12px; font-weight:500; display:inline-block;">
+                <span style="background:#dcfce7; color:#166534; padding:4px 12px; border-radius:20px; font-size:13px; font-weight:600; display:inline-block;">
                   ✅ Finalizada
                 </span>
               }
               else
               {
-                <span style="background:#fef3c7; color:#92400e; padding:4px 12px; border-radius:20px; font-size:12px; font-weight:500; display:inline-block;">
+                <span style="background:#fef3c7; color:#92400e; padding:4px 12px; border-radius:20px; font-size:13px; font-weight:600; display:inline-block;">
                   🔄 Activa
                 </span>
               }
@@ -122,24 +175,24 @@
             
             <!-- Botones de acción -->
             <div class="actions" style="display:flex; gap:8px; margin-top:16px; flex-wrap:wrap;">
-              <a class="btn" href='@Url.Action("Edit","Tareas", new { id = tarea.TareasId })' style="background:#3b82f6; color:white; border:none; padding:6px 12px; border-radius:6px; font-size:12px; text-decoration:none; display:inline-block;">
+              <a class="btn" href='@Url.Action("Edit","Tareas", new { id = tarea.TareasId })' style="background:#3b82f6; color:white; border:none; padding:7px 14px; border-radius:7px; font-size:13px; text-decoration:none; display:inline-block;">
                 ✏️ Editar
               </a>
               @if (tarea.Estado != 1)
               {
                 <form asp-action="Complete" asp-controller="Tareas" method="post" style="display:inline">
                   <input type="hidden" name="id" value="@tarea.TareasId" />
-                  <button class="btn" type="submit" style="background:#10b981; color:#white; border:none; padding:6px 12px; border-radius:6px; font-size:12px; cursor:pointer;">
+                  <button class="btn" type="submit" style="background:#10b981; color:#fff; border:none; padding:7px 14px; border-radius:7px; font-size:13px; cursor:pointer;">
                     ✅ Finalizar
                   </button>
                 </form>
               }
-                             <a class="btn" href='@Url.Action("Compartir","Tareas", new { id = tarea.TareasId })' style="background:#8b5cf6; color:white; border:none; padding:6px 12px; border-radius:6px; font-size:12px; text-decoration:none; display:inline-block;">
+                             <a class="btn" href='@Url.Action("Compartir","Tareas", new { id = tarea.TareasId })' style="background:#8b5cf6; color:white; border:none; padding:7px 14px; border-radius:7px; font-size:13px; text-decoration:none; display:inline-block;">
                 👥 Compartir
               </a>
               <form asp-action="Delete" asp-controller="Tareas" method="post" style="display:inline" onsubmit="return confirm('¿Estás seguro de que querés eliminar esta tarea?');">
                 <input type="hidden" name="id" value="@tarea.TareasId" />
-                <button class="btn" type="submit" style="background:#ef4444; color:white; border:none; padding:6px 12px; border-radius:6px; font-size:12px; cursor:pointer;">
+                <button class="btn" type="submit" style="background:#ef4444; color:white; border:none; padding:7px 14px; border-radius:7px; font-size:13px; cursor:pointer;">
                   🗑️ Eliminar
                 </button>
               </form>
@@ -276,4 +329,4 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 });
-</script> 
+</script>

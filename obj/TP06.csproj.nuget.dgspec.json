@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "Z:\\TP06\\TP06.csproj": {}
+    "C:\\Users\\49092919\\Downloads\\TP06\\TP06\\TP06.csproj": {}
   },
   "projects": {
-    "Z:\\TP06\\TP06.csproj": {
+    "C:\\Users\\49092919\\Downloads\\TP06\\TP06\\TP06.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "Z:\\TP06\\TP06.csproj",
+        "projectUniqueName": "C:\\Users\\49092919\\Downloads\\TP06\\TP06\\TP06.csproj",
         "projectName": "TP06",
-        "projectPath": "Z:\\TP06\\TP06.csproj",
-        "packagesPath": "C:\\Users\\49432830\\.nuget\\packages\\",
-        "outputPath": "Z:\\TP06\\obj\\",
+        "projectPath": "C:\\Users\\49092919\\Downloads\\TP06\\TP06\\TP06.csproj",
+        "packagesPath": "C:\\Users\\49092919\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\49092919\\Downloads\\TP06\\TP06\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\49432830\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\49092919\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],

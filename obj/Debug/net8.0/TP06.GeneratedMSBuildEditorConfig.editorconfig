@@ -9,63 +9,67 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = TP06
 build_property.RootNamespace = TP06
-build_property.ProjectDir = Z:\TP06\
+build_property.ProjectDir = C:\Users\49092919\Downloads\TP06\TP06\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 8.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = Z:\TP06
+build_property.MSBuildProjectDirectory = C:\Users\49092919\Downloads\TP06\TP06
 build_property._RazorSourceGeneratorDebug = 
 
-[Z:/TP06/Views/Home/Home.cshtml]
+[C:/Users/49092919/Downloads/TP06/TP06/Views/Home/Home.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxIb21lLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[Z:/TP06/Views/Home/Index.cshtml]
+[C:/Users/49092919/Downloads/TP06/TP06/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[Z:/TP06/Views/Home/Perfil.cshtml]
+[C:/Users/49092919/Downloads/TP06/TP06/Views/Home/Perfil.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQZXJmaWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[Z:/TP06/Views/Home/Registro.cshtml]
+[C:/Users/49092919/Downloads/TP06/TP06/Views/Home/Registro.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxSZWdpc3Ryby5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[Z:/TP06/Views/Shared/_Layout.cshtml]
+[C:/Users/49092919/Downloads/TP06/TP06/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[Z:/TP06/Views/Shared/_ValidationScriptsPartial.cshtml]
+[C:/Users/49092919/Downloads/TP06/TP06/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[Z:/TP06/Views/Tareas/Compartidas.cshtml]
+[C:/Users/49092919/Downloads/TP06/TP06/Views/Tareas/Compartidas.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFyZWFzXENvbXBhcnRpZGFzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[Z:/TP06/Views/Tareas/Compartir.cshtml]
+[C:/Users/49092919/Downloads/TP06/TP06/Views/Tareas/Compartir.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFyZWFzXENvbXBhcnRpci5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[Z:/TP06/Views/Tareas/Create.cshtml]
+[C:/Users/49092919/Downloads/TP06/TP06/Views/Tareas/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFyZWFzXENyZWF0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[Z:/TP06/Views/Tareas/Edit.cshtml]
+[C:/Users/49092919/Downloads/TP06/TP06/Views/Tareas/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFyZWFzXEVkaXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[Z:/TP06/Views/Tareas/MisTareas.cshtml]
+[C:/Users/49092919/Downloads/TP06/TP06/Views/Tareas/MisTareas.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFyZWFzXE1pc1RhcmVhcy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[Z:/TP06/Views/_ViewImports.cshtml]
+[C:/Users/49092919/Downloads/TP06/TP06/Views/Tareas/Papelera.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFyZWFzXFBhcGVsZXJhLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/49092919/Downloads/TP06/TP06/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[Z:/TP06/Views/_ViewStart.cshtml]
+[C:/Users/49092919/Downloads/TP06/TP06/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 

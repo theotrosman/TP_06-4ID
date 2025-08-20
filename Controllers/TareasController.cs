@@ -133,4 +133,22 @@ public class TareasController : Controller
         BD.RevocarAcceso(tareaId, userId);
         return RedirectToAction("Compartir", new { id = tareaId });
     }
-} 
+
+    [HttpPost]
+    public IActionResult RecuperarTarea(int id)
+    {
+        var userId = GetUserId();
+        if (userId is null) return RedirectToAction("Login", "Auth");
+        BD.RecuperarTarea(id, userId.Value);
+        return RedirectToAction("Papelera");
+    }
+
+    [HttpGet]
+    public IActionResult Papelera()
+    {
+        var userId = GetUserId();
+        if (userId is null) return RedirectToAction("Login", "Auth");
+        var tareasEliminadas = BD.LevantarTareasEliminadas(userId.Value);
+        return View(tareasEliminadas);
+    }
+}

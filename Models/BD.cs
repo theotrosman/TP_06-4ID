@@ -112,23 +112,10 @@ public class BD
 
     public static void EliminarTarea(int tareaId)
     {
-        using var connection = new SqlConnection(_connectionString);
-        connection.Open();
-        using var tx = connection.BeginTransaction(IsolationLevel.ReadCommitted);
-        try
+        using(var connection = new SqlConnection(_connectionString))
         {
-            connection.Execute("DELETE FROM TareasXUsers WHERE TareasId = @tareaId", new { tareaId }, tx);
-            connection.Execute("DELETE FROM Tareas WHERE TareasId = @tareaId", new { tareaId }, tx);
-            tx.Commit();
-        }
-        catch
-        {
-            tx.Rollback();
-            throw;
-        }
-        finally
-        {
-            connection.Close();
+            string query = "UPDATE Tareas SET Estado = 2 WHERE TareasId = @tareaId";
+            connection.Execute(query, new { tareaId });
         }
     }
 
@@ -221,6 +208,26 @@ public class BD
         finally
         {
             connection.Close();
+        }
+    }
+
+    public static List<Tareas> LevantarTareasEliminadas(int userId)
+    {
+        using(var connection = new SqlConnection(_connectionString))
+        {
+            string query = @"SELECT T.Nombre, T.Descripcion, T.Estado, T.TareasId FROM Tareas T 
+                              INNER JOIN TareasXUsers TXU ON T.TareasId = TXU.TareasId 
+                              WHERE TXU.UsersId = @PUserId AND T.Estado = 2";
+            return connection.Query<Tareas>(query, new{PUserId = userId}).ToList();
+        }
+    }
+
+    public static void RecuperarTarea(int tareaId, int userId)
+    {
+        using(var connection = new SqlConnection(_connectionString))
+        {
+            string query = "UPDATE Tareas SET Estado = 0 WHERE TareasId = @tareaId";
+            connection.Execute(query, new { tareaId });
         }
     }
 }
