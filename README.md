@@ -1,28 +1,61 @@
-TP06 – ToDo List (ASP.NET Core MVC)
+# 📝 TP06 – ToDo List (ASP.NET Core MVC)
 
-Aplicación web MVC para gestionar tareas con cuentas de usuario, sesiones y base de datos. Permite crear, editar, finalizar, eliminar (borrado lógico), restaurar y compartir tareas con N usuarios. Incluye listas de tareas (opcionales) y auditoría (fechas de creación, modificación y eliminación).
+Aplicación web **ASP.NET Core MVC** para gestionar tareas con usuarios, sesiones y base de datos.  
+Permite **crear, editar, finalizar, eliminar (borrado lógico), restaurar y compartir** tareas con múltiples usuarios.  
+Incluye **listas de tareas** y **campos de auditoría** (fechas de creación, modificación y eliminación).
 
-✨ Features
+---
 
-Auth: Registro, inicio y cierre de sesión.
+## ✨ Features principales
 
-Sesiones: El usuario se mantiene autenticado entre vistas (Session).
+### 🔐 Autenticación
+- Registro de usuario con validación de username único.
+- Inicio y cierre de sesión.
+- Sesiones persistentes usando **Session**.
 
-Tareas:
+### ✅ Gestión de tareas
+- 📋 Listado de tareas activas del usuario.  
+- ➕ Crear nuevas tareas.  
+- ✏️ Editar tareas existentes.  
+- ✔️ Marcar como finalizadas.  
+- 🗑️ Eliminar con **borrado lógico** y restaurar desde papelera.  
+- 🤝 Compartir con múltiples usuarios (solo el creador puede compartir/eliminar).  
 
-Listado de tareas activas del usuario.
+### 📂 Listas (Opcional)
+- Crear listas de tareas.
+- Compartir listas completas con otros usuarios.
 
-Crear / Editar / Marcar como finalizada.
+### 📊 Auditoría
+- `CreatedAt` – Fecha de creación.  
+- `UpdatedAt` – Última modificación.  
+- `DeletedAt` – Fecha de eliminación.  
 
-Eliminar con borrado lógico y restaurar desde papelera.
+### 🧩 Arquitectura
+- **Controladores separados** para mayor mantenibilidad:
+  - `AuthController`  
+  - `TareasController`  
+  - `ListasController`  
+- Modelos claros y vistas Razor limpias.
 
-Compartir con múltiples usuarios (solo el creador puede compartir/eliminar).
+---
 
-Listas de tareas (opcional): agrupar y compartir listas completas.
+## 🏗️ Tecnologías usadas
 
-Auditoría: CreatedAt, UpdatedAt, DeletedAt.
+- ⚡ **ASP.NET Core MVC**
+- 🗄️ **Entity Framework Core** (ORM)
+- 💾 **SQLite** (base de datos local por defecto)
+- 🖥️ **Razor Views** para el front
+- 🔑 **Session** para mantener usuarios logueados
 
-Arquitectura: Controladores separados (p. ej., AuthController, TareasController, ListasController), modelo limpio y vistas Razor.
+---
+
+## 🚀 Cómo ejecutar el proyecto
+
+1. **Clonar el repositorio**
+   ```bash
+   git clone <url-del-repo>
+   cd <carpeta-del-proyecto>
+
 
 
 <img width="1918" height="731" alt="image" src="https://github.com/user-attachments/assets/53885f03-b66b-43a7-ab22-3a54e8ff0ecd" />
